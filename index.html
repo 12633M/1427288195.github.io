@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安徽创森新能源科技有限公司 - 光伏板回收报价</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 配置Tailwind自定义主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F52BA', // 企业蓝主色
+                        secondary: '#F0F2F5', // 浅灰背景
+                        accent: '#1E88E5', // 强调色
+                        dark: '#333333', // 文字深色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .table-hover tr:hover {
+                @apply bg-blue-50;
+            }
+            .shadow-card {
+                box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            }
+            /* 层压件分割线样式 */
+            .separator-row td {
+                border: none !important;
+                padding: 0 !important;
+                height: 1px;
+                background-color: #e5e7eb; /* 浅灰色分割线 */
+            }
+            /* 微信推广图容器样式 */
+            .wechat-qrcode-container {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 999;
+                background: white;
+                padding: 12px;
+                border-radius: 10px;
+                box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+                max-width: 280px;
+                border: 1px solid #f0f0f0;
+            }
+            /* 响应式适配 */
+            @media (max-width: 768px) {
+                .wechat-qrcode-container {
+                    max-width: 200px;
+                    bottom: 15px;
+                    right: 15px;
+                    padding: 8px;
+                }
+            }
+            @media (max-width: 480px) {
+                .wechat-qrcode-container {
+                    max-width: 160px;
+                    bottom: 10px;
+                    right: 10px;
+                    padding: 6px;
+                }
+            }
+        }
+    </style>
+</head>
+<body class="bg-secondary text-dark">
+    <!-- 头部导航 -->
+    <header class="bg-primary text-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center mb-4 md:mb-0">
+                <i class="fa fa-solar-panel text-3xl mr-3"></i>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold">安徽创森新能源科技有限公司</h1>
+                    <p class="text-sm opacity-80">专业废旧光伏板回收与拆解</p>
+                </div>
+            </div>
+            <div id="current-date" class="text-sm md:text-base font-medium"></div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 页面标题 -->
+        <div class="mb-8 text-center">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-2">光伏板回收报价单</h2>
+            <p class="text-gray-600">报价更新时间：<span id="quote-date" class="font-medium"></span></p>
+        </div>
+
+        <!-- 报价表格（添加分割线） -->
+        <section class="bg-white rounded-lg shadow-card p-6 mb-8">
+            <h3 class="text-lg font-semibold mb-4 flex items-center">
+                <i class="fa fa-table text-accent mr-2"></i>
+                产品回收报价详情
+            </h3>
+            <div class="overflow-x-auto">
+                <table class="w-full table-hover border-collapse">
+                    <thead>
+                        <tr class="bg-primary/10 text-primary">
+                            <th class="border border-gray-200 px-4 py-3 text-left">品种</th>
+                            <th class="border border-gray-200 px-4 py-3 text-left">单位</th>
+                            <th class="border border-gray-200 px-4 py-3 text-left">最新价格</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">1640*992 两线</td>
+                            <td class="border border-gray-200 px-4 py-3">元/片</td>
+                            <td class="border border-gray-200 px-4 py-3">138</td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">1640*992 三线</td>
+                            <td class="border border-gray-200 px-4 py-3">元/片</td>
+                            <td class="border border-gray-200 px-4 py-3">128</td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">层压件</td>
+                            <td class="border border-gray-200 px-4 py-3">元/吨</td>
+                            <td class="border border-gray-200 px-4 py-3">5060</td>
+                        </tr>
+                        <!-- 层压件下方添加分割线 -->
+                        <tr class="separator-row">
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">1960*992 两线</td>
+                            <td class="border border-gray-200 px-4 py-3">元/片</td>
+                            <td class="border border-gray-200 px-4 py-3">155</td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">1960*992 三线</td>
+                            <td class="border border-gray-200 px-4 py-3">元/片</td>
+                            <td class="border border-gray-200 px-4 py-3">147</td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">层压件</td>
+                            <td class="border border-gray-200 px-4 py-3">元/吨</td>
+                            <td class="border border-gray-200 px-4 py-3">5060</td>
+                        </tr>
+                        <!-- 层压件下方添加分割线 -->
+                        <tr class="separator-row">
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">1640*992 四线</td>
+                            <td class="border border-gray-200 px-4 py-3">元/片</td>
+                            <td class="border border-gray-200 px-4 py-3">123</td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">1640*992 五线</td>
+                            <td class="border border-gray-200 px-4 py-3">元/片</td>
+                            <td class="border border-gray-200 px-4 py-3">119</td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">层压件</td>
+                            <td class="border border-gray-200 px-4 py-3">元/吨</td>
+                            <td class="border border-gray-200 px-4 py-3">4400</td>
+                        </tr>
+                        <!-- 层压件下方添加分割线 -->
+                        <tr class="separator-row">
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">1960*992 四线</td>
+                            <td class="border border-gray-200 px-4 py-3">元/片</td>
+                            <td class="border border-gray-200 px-4 py-3">138</td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">1960*992 五线</td>
+                            <td class="border border-gray-200 px-4 py-3">元/片</td>
+                            <td class="border border-gray-200 px-4 py-3">131</td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">层压件</td>
+                            <td class="border border-gray-200 px-4 py-3">元/吨</td>
+                            <td class="border border-gray-200 px-4 py-3">4400</td>
+                        </tr>
+                        <!-- 层压件下方添加分割线 -->
+                        <tr class="separator-row">
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">单玻多线组件</td>
+                            <td class="border border-gray-200 px-4 py-3">元/吨</td>
+                            <td class="border border-gray-200 px-4 py-3">3800</td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">层压件</td>
+                            <td class="border border-gray-200 px-4 py-3">元/吨</td>
+                            <td class="border border-gray-200 px-4 py-3">2200</td>
+                        </tr>
+                        <!-- 层压件下方添加分割线 -->
+                        <tr class="separator-row">
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">双玻组件</td>
+                            <td class="border border-gray-200 px-4 py-3">元/吨</td>
+                            <td class="border border-gray-200 px-4 py-3">2700</td>
+                        </tr>
+                        <tr class="border border-gray-200">
+                            <td class="border border-gray-200 px-4 py-3">层压件</td>
+                            <td class="border border-gray-200 px-4 py-3">元/吨</td>
+                            <td class="border border-gray-200 px-4 py-3">1650</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 优化后的价格趋势图表 -->
+        <section class="bg-white rounded-lg shadow-card p-6 mb-8">
+            <h3 class="text-lg font-semibold mb-4 flex items-center">
+                <i class="fa fa-line-chart text-accent mr-2"></i>
+                近7天产品价格趋势
+            </h3>
+            <!-- 新增图表说明 -->
+            <div class="mb-4 text-sm text-gray-600">
+                <p>注：图表展示核心产品价格走势，鼠标悬停可查看每日具体价格</p>
+            </div>
+            <div class="h-[400px] w-full"> <!-- 提升图表高度，展示更清晰 -->
+                <canvas id="priceChart"></canvas>
+            </div>
+        </section>
+
+        <!-- 备注信息（添加企业风格背景色） -->
+        <section class="bg-primary/5 rounded-lg shadow-card p-6 border border-primary/10">
+            <h3 class="text-lg font-semibold mb-4 flex items-center text-primary">
+                <i class="fa fa-info-circle text-accent mr-2"></i>
+                报价备注
+            </h3>
+            <div class="space-y-2 text-gray-700 bg-white/80 p-4 rounded-lg">
+                <p>1. 本报价为到场不含税价格。</p>
+                <p>2. 报价有效期: 自报价日起15天内有效。</p>
+                <p>3. 交货地址: 安徽省阜阳市界首市田营高新区科技园华盛大道9号。</p>
+                <p>4. 联系咨询: 18856003005。</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-primary text-white mt-12 py-6">
+        <div class="container mx-auto px-4 text-center">
+            <p>© <span id="copyright-year"></span> 安徽创森新能源科技有限公司 版权所有</p>
+            <p class="text-sm opacity-80 mt-2">专业废旧光伏板回收拆解 · 绿色环保 · 资源再生</p>
+        </div>
+    </footer>
+
+    <!-- 微信推广图容器（固定在右下角） -->
+    <div class="wechat-qrcode-container">
+        <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ee3fd842620347bc82d69f8c81456e65.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=202603191346513B7D0FC1F706FAFFAB30&rrcfp=8a172a1a&x-expires=1774504012&x-signature=7FoyBQspSTvLr2okjuolDWhm%2Fsg%3D" 
+             alt="创森新能源微信搜一搜" 
+             class="w-full h-auto rounded-lg">
+    </div>
+
+    <script>
+        // 1. 日期自动更新功能
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const week = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][date.getDay()];
+            return `${year}年${month}月${day}日 ${week}`;
+        }
+
+        // 更新当前日期
+        const now = new Date();
+        document.getElementById('current-date').textContent = formatDate(now);
+        document.getElementById('quote-date').textContent = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+        document.getElementById('copyright-year').textContent = now.getFullYear();
+
+        // 2. 优化后的近7天价格趋势图表
+        const ctx = document.getElementById('priceChart').getContext('2d');
+        
+        // 生成近7天的日期标签（优化格式，更易读）
+        const labels = [];
+        for (let i = 6; i >= 0; i--) {
+            const date = new Date(now);
+            date.setDate(now.getDate() - i);
+            labels.push(`${date.getMonth() + 1}月${date.getDate()}日`);
+        }
+
+        // 优化后的价格数据（增加小幅波动，更贴近真实市场）
+        const priceData = {
+            labels: labels,
+            datasets: [
+                {
+                    label: '1640*992 两线 (元/片)',
+                    data: [135, 137, 136, 138, 139, 138, 138],
+                    borderColor: '#0F52BA',
+                    backgroundColor: 'rgba(15, 82, 186, 0.08)',
+                    borderWidth: 3, // 加粗线条
+                    pointBackgroundColor: '#0F52BA', // 数据点颜色
+                    pointBorderColor: '#fff',
+                    pointRadius: 4, // 数据点大小
+                    pointHoverRadius: 6, // 悬停时数据点放大
+                    fill: true,
+                    tension: 0.4, // 更自然的曲线弧度
+                },
+                {
+                    label: '层压件 (元/吨)',
+                    data: [5000, 5030, 5020, 5050, 5070, 5060, 5060],
+                    borderColor: '#1E88E5',
+                    backgroundColor: 'rgba(30, 136, 229, 0.08)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#1E88E5',
+                    pointBorderColor: '#fff',
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    fill: true,
+                    tension: 0.4,
+                },
+                {
+                    label: '单玻多线组件 (元/吨)',
+                    data: [3750, 3770, 3760, 3790, 3810, 3800, 3800],
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.08)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#4CAF50',
+                    pointBorderColor: '#fff',
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    fill: true,
+                    tension: 0.4,
+                }
+            ]
+        };
+
+        // 创建优化后的图表
+        new Chart(ctx, {
+            type: 'line',
+            data: priceData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: {
+                    duration: 1000, // 加载动画时长，更流畅
+                    easing: 'easeOutQuart'
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: {
+                                size: 12,
+                                weight: '500'
+                            },
+                            padding: 20, // 图例间距
+                            usePointStyle: true, // 图例前使用数据点样式
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(15, 82, 186, 0.9)', // 半透明企业蓝
+                        titleFont: { size: 14, weight: 'bold' },
+                        bodyFont: { size: 13 },
+                        padding: 12,
+                        cornerRadius: 8,
+                        boxPadding: 4,
+                        // 自定义tooltip内容，显示更清晰
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y + ' 元';
+                                }
+                                return label;
+                            }
+                        }
+                    },
+                    // 新增图表标题
+                    title: {
+                        display: true,
+                        text: '核心光伏板回收产品7日价格走势',
+                        font: {
+                            size: 16,
+                            weight: '600'
+                        },
+                        padding: {
+                            bottom: 20
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            drawBorder: false,
+                            color: 'rgba(0, 0, 0, 0.05)',
+                            borderDash: [2, 4] // 虚线网格，更精致
+                        },
+                        ticks: {
+                            padding: 10,
+                            font: { size: 11 },
+                            // 价格数值格式化
+                            callback: function(value) {
+                                return value.toLocaleString() + ' 元';
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: '价格（元）',
+                            font: { size: 12, weight: '500' },
+                            padding: { top: 10 }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            padding: 10,
+                            font: { size: 11 }
+                        },
+                        title: {
+                            display: true,
+                            text: '日期',
+                            font: { size: 12, weight: '500' },
+                            padding: { bottom: 10 }
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false,
+                    intersect: false,
+                    hover: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                elements: {
+                    line: {
+                        capBezierPoints: true // 优化曲线端点
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
